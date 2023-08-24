@@ -32,15 +32,16 @@ Flutter提供的亚秒级热重载一直是开发者的调试利器。通过热�
 现在，我们就具体看看这几种场景的问题，应该如何解决吧。
 代码出现编译错误
 当代码更改导致编译错误时，热重载会提示编译错误信息。比如下面的例子中，代码中漏写了一个反括号，在使用热重载时，编译器直接报错：
-
-`Initializing hot reload...
+```
+Initializing hot reload...
 Syncing files to device iPhone X...
 
 Compiler message:
 lib/main.dart:84:23: Error: Can't find ')' to match '('.
     return MaterialApp(
                       ^
-Reloaded 1 of 462 libraries in 301ms.`
+Reloaded 1 of 462 libraries in 301ms.
+```
 
 在这种情况下，只需更正上述代码中的错误，就可以继续使用热重载。
 Widget状态无法兼容
