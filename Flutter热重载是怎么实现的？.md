@@ -67,7 +67,8 @@ class MyWidgetState extends State<MyWidget> { /*...*/ }
 在Flutter中，全局变量和静态属性都被视为状态，在第一次运行应用程序时，会将它们的值设为初始化语句的执行结果，因此在热重载期间不会重新初始化。
 比如下面的代码中，我们修改了一个静态Text数组的初始化元素。虽然热重载并不会报错，但由于静态变量并不会在热重载之后初始化，因此这个改变并不会产生效果：
 
-`//改动前
+```
+//改动前
 final sampleText = [
   Text("T1"),
   Text("T2"),
@@ -81,13 +82,15 @@ final sampleText = [
   Text("T2"),
   Text("T3"),
   Text("T10"),    //改动点
-];`
+];
+```
 
 如果我们需要更改全局变量和静态属性的初始化语句，重启应用才能查看更改效果。
 main方法里的更改
 在Flutter中，由于热重载之后只会根据原来的根节点重新创建控件树，因此main函数的任何改动并不会在热重载后重新执行。所以，如果我们改动了main函数体内的代码，是无法通过热重载看到更新效果的。
 举例:
-`//更新前
+```
+//更新前
 class MyAPP extends StatelessWidget {
 @override
   Widget build(BuildContext context) {
@@ -98,14 +101,16 @@ class MyAPP extends StatelessWidget {
 void main() => runApp(new MyAPP());
 
 //更新后
-void main() => runApp(const Center(child: Text('Hello, 2019', textDirection: TextDirection.ltr)));`
+void main() => runApp(const Center(child: Text('Hello, 2019', textDirection: TextDirection.ltr)));
+```
 
 由于main函数并不会在热重载后重新执行，因此以上改动是无法通过热重载查看更新的。
 initState方法里的更改
 在热重载时，Flutter会保存Widget的状态，然后重建Widget。而initState方法是Widget状态的初始化方法，这个方法里的更改会与状态保存发生冲突，因此热重载后不会产生效果。
 在下面的例子中，我们将计数器的初始值由10改为100：
 
-`//更改前
+```
+//更改前
 class _MyHomePageState extends State<MyHomePage> {
   int _counter;
   @override
@@ -126,12 +131,12 @@ class _MyHomePageState extends State<MyHomePage> {
   }
   ...
 }
-`
+```
 由于这样的改动发生在initState方法中，因此无法通过热重载查看更新，我们需要重启应用，才能看到更改效果。
 枚举和泛型类型更改
 在Flutter中，枚举和泛型也被视为状态，因此对它们的修改也不支持热重载。比如在下面的代码中，我们将一个枚举类型改为普通类，并为其增加了一个泛型参数：
-
-`//更改前
+```
+//更改前
 enum Color {
   red,
   green,
@@ -154,5 +159,5 @@ class C<U, V> {
   U u;
   V v;
 }
-`
+```
 这两类更改都会导致热重载失败，并生成对应的提示消息。同样的，我们需要重启应用，才能查看到更改效果。
