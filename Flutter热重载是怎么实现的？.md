@@ -47,8 +47,8 @@ Reloaded 1 of 462 libraries in 301ms.
 Widget状态无法兼容
 当代码更改会影响Widget的状态时，会使得热重载前后Widget所使用的数据不一致，即应用程序保留的状态与新的更改不兼容。这时，热重载也是无法使用的。
 比如下面的代码中，我们将某个类的定义从 StatelessWidget改为StatefulWidget时，热重载就会直接报错：
-
-`//改动前
+```
+//改动前
 class MyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(onTap: () => print('T'));
@@ -60,8 +60,8 @@ class MyWidget extends StatefulWidget {
   @override
   State<MyWidget> createState() => MyWidgetState();
 }
-class MyWidgetState extends State<MyWidget> { /*...*/ }`
-
+class MyWidgetState extends State<MyWidget> { /*...*/ }
+```
 当遇到这种情况时，我们需要重启应用，才能看到更新后的程序。
 全局变量和静态属性的更改
 在Flutter中，全局变量和静态属性都被视为状态，在第一次运行应用程序时，会将它们的值设为初始化语句的执行结果，因此在热重载期间不会重新初始化。
